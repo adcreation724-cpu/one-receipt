@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>One report. One receipt. • Jacob</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192638;--slate:#536071;--line:#d5d7d5;--paper:#f6f5ef;--blue:#2447bc;--navy:#132841;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1112px,92%);margin:auto}
+header,footer,.row,.brand,.actions,.facts,.mini{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:750;letter-spacing:-.6px;gap:10px}
+.by{font-size:14px;font-weight:600}
+.label,.number,.badge,.key,.stat b,ol time,.tick{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-size:11px;letter-spacing:1.45px;text-transform:uppercase;font-weight:700}
+.intro{padding:29px 0 24px}.intro .label{color:var(--blue)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5.1vw,68px);line-height:1.06;letter-spacing:-.058em;margin:7px 0 12px;font-weight:740}
+h1 em{font:italic 1.02em/1 Georgia,"Times New Roman",serif;letter-spacing:-.062em;color:var(--blue)}
+.intro p{max-width:785px;color:var(--slate);font-size:clamp(16px,1.48vw,18px);line-height:1.5}
+.layout{display:grid;grid-template-columns:1fr 1.07fr;background:white;box-shadow:0 10px 36px #1328410a,0 0 0 1px #172a461c;border-radius:17px;overflow:hidden}
+.controls,.output{padding:clamp(22px,2.6vw,32px);min-width:0}
+.label.heading{color:var(--slate)}
+h2{font-size:23px;line-height:1.15;letter-spacing:-.8px;margin-top:12px}
+.facts{justify-content:flex-start;flex-wrap:wrap;gap:4px 20px;margin:9px 0 22px;font-size:14px;color:var(--slate)}
+.facts b{color:var(--ink);font-weight:600}
+.key{font-size:12px;color:var(--slate);letter-spacing:.4px}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;font-weight:650;padding:12px 16px;background:none;color:var(--ink);transition:background .15s ease,color .15s ease}
+a:focus-visible,button:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #e99536;outline-offset:3px}
+.reset{font-size:14px;padding:2px 0;text-decoration:underline;text-underline-offset:3px;color:var(--slate)}.reset:hover{color:var(--blue)}
+fieldset{border:none;margin:0;padding:0;min-width:0}legend{padding:0;margin:0 0 10px;font-size:15px;font-weight:670}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;height:1px;width:1px;margin:0}
+.choice span{display:flex;gap:9px;align-items:center;padding:11px 10px;font-weight:600;font-size:14px;border:1px solid #d7dce3;border-radius:8px;line-height:1.3;height:100%}
+.choice span:before{content:"";width:13px;height:13px;border:1.5px solid #8490a1;border-radius:50%;flex:none;box-sizing:border-box}
+.choice:hover span{background:#f5f8fd}.choice input:checked+span{background:#eef2ff;border-color:var(--blue);color:#163aa8;box-shadow:inset 0 0 0 .5px var(--blue)}
+.choice input:checked+span:before{border:4px solid var(--blue);background:white}
+.hint{margin:11px 0 16px;font-size:14px;line-height:1.45;min-height:41px;color:var(--slate)}
+.actions{justify-content:flex-start;gap:9px}
+.primary{background:var(--blue);color:white;flex:1;display:flex;justify-content:space-between;align-items:center;gap:4px}.primary:hover{background:#173489}
+.secondary{border:1px solid var(--line);font-size:14px}.secondary:hover{background:#f3f5f9;border-color:#a8b4ca}
+.note{font-size:12px;color:var(--slate);margin-top:12px}
+.output{position:relative;isolation:isolate;background-color:var(--navy);color:#f9fbff;display:flex;flex-direction:column}
+.output:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff2 .9px,transparent 1px);background-size:10px 10px;mask-image:linear-gradient(200deg,#000,transparent 52%);z-index:-1}
+.output .label{color:#bbd0e9}.badge{font-size:11px;color:#e9f0fd;background:#304961;padding:4px 9px;border-radius:5px;text-transform:uppercase;letter-spacing:.7px}
+.output[data-tone=good] .badge{background:#a5e4fa;color:#0b3248}
+.output[data-tone=held] .badge{background:#ffd9a5;color:#462805}
+.console{display:grid;grid-template-columns:1fr 145px;gap:18px;align-items:center;margin:22px 0}
+#outcome{margin:0;font-size:clamp(23px,2.3vw,30px);line-height:1.15;letter-spacing:-1px}
+#explain{font-size:14px;color:#d0dcec;margin-top:10px;line-height:1.45}
+.ticket{background:#fffdf5;position:relative;color:#182a40;padding:15px 13px 14px;transform:rotate(3deg);box-shadow:3px 7px 0 #0b1c323b}
+.ticket:after,.ticket:before{content:"";position:absolute;left:0;right:0;height:6px;background:linear-gradient(135deg,transparent 5px,#fffdf5 5.2px) 0 0/10px 100%,linear-gradient(-135deg,transparent 5px,#fffdf5 5.2px) 0 0/10px 100%;top:-5px}
+.ticket:after{top:auto;bottom:-5px;transform:rotate(180deg)}
+.ticket .label{font-size:10px;letter-spacing:1px;color:#45536b}.number{font-weight:700;font-size:22px;letter-spacing:-.7px;display:block;margin-top:6px}
+#dest{font-size:12px;display:block;border-top:1px dashed #9da6b1;padding-top:7px;margin-top:6px}
+.bars{margin:10px 0 0;height:17px;background:repeating-linear-gradient(to right,#192839 0 2px,transparent 2px 4px,#192839 4px 5px,transparent 5px 8px,#192839 8px 12px,transparent 12px 14px,#192839 14px 15px,transparent 15px 17px)}
+.output[data-tone=idle] .ticket{background:#e2e8f0;color:#45536b;transform:rotate(-3deg)}.output[data-tone=idle] .ticket:after,.output[data-tone=idle] .ticket:before{display:none}.output[data-tone=idle] .bars{opacity:.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffffff32;padding:13px 0;gap:6px}
+.stat{display:flex;gap:8px;align-items:center}.stat b{font-size:24px;font-weight:500;line-height:1}.stat span{color:#c2d4e7;font-size:12px}
+ol{margin:16px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.45;color:#e3edfc;overflow-wrap:anywhere}
+ol li{display:flex;gap:10px;align-items:baseline}ol li+li{margin-top:6px}ol time{min-width:38px;color:#a9c3e3;font-size:12px}
+.checks{margin-top:23px;border-block:1px solid #cfd3d4;padding:16px 0}
+.checks h2,.about h2{margin:0;font-size:19px;letter-spacing:-.5px}
+.checks p,.about p{margin-top:5px;color:var(--slate);font-size:14px}
+.checks button{color:var(--blue);border:1px solid #8298ca;flex:none;font-size:14px;padding:9px 14px}.checks button:hover{background:#edf1ff}
+#results{margin-top:14px;font-size:14px}#results div{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:64px 1fr 1.25fr;gap:8px;align-items:center}
+.tick{color:#183da3;font-size:12px;font-weight:bold}.fail{color:#8d3505}
+.about{display:grid;grid-template-columns:1fr 2.4fr;gap:24px;margin:23px 0 28px}
+.about p{margin:0;font-size:15px;line-height:1.58}
+footer{padding:14px 0 25px;border-top:1px solid var(--line);font-size:12px;color:var(--slate)}
+@media(max-width:970px){.layout{grid-template-columns:1fr 1fr}.controls,.output{padding:21px}.console{grid-template-columns:1fr 116px;gap:13px}.ticket{padding:12px 9px}.number{font-size:19px}.actions{flex-wrap:wrap}.choice span{font-size:13px}.primary{font-size:14px}.stat{display:grid;gap:5px}}
+@media(max-width:800px){main,header,footer{width:min(92%,610px)}.layout,.about{grid-template-columns:1fr}.about{gap:10px}.intro{padding:22px 0}.console{grid-template-columns:1fr 130px}.stat{display:flex}.hint{min-height:0}.choice span{font-size:14px}.controls,.output{padding:24px}.checks .row{align-items:flex-start}.by{font-size:13px}}
+@media(max-width:490px){.controls,.output{padding:18px}.facts{margin-bottom:16px;font-size:13px;gap:3px 13px}.brand{font-size:16px;gap:7px}.by{font-size:12px}.brand svg{width:26px}header{padding:13px 0}.options{gap:6px}.choice span{font-size:13px;gap:6px;padding:10px 8px}.label{font-size:10px;letter-spacing:1px}.actions button{width:100%;padding:11px}.primary{flex:1 1 100%}.console{grid-template-columns:1fr 102px;gap:9px;margin:16px 0}.ticket .label{font-size:9px}.number{font-size:17px}.stat{display:grid}.checks .row{display:block}.checks button{margin-top:12px}#results div{grid-template-columns:50px 1fr}#results div span:last-child{grid-column:2}.intro p{font-size:15px}footer{display:block}footer span{display:block}.hint{font-size:13px}#outcome{font-size:21px}#explain{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.stamped{animation:stamp .26s ease-out}@keyframes stamp{from{opacity:.4;transform:translateY(-10px) rotate(-2deg)}to{opacity:1;transform:translateY(0) rotate(3deg)}}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="#2447bc" rx="8"/><path d="M6 23H13V19H6ZM10 17H21V13H10ZM16 11H26V7H16Z" fill="#fff"/><path d="M18 23H26V19H18Z" fill="#ffc785"/></svg>One Receipt</div>
+<a class="by" href="./index.html" style="color:var(--ink);text-underline-offset:4px">&larr; Back to portfolio</a>
+</header>
+<main>
+<section class="intro">
+<div class="label">Agent permissions &nbsp; / &nbsp; Interactive demo</div>
+<h1>One report. <em>One receipt.</em></h1>
+<p>An agent queues a weekly report, then loses the confirmation. Can it retry without creating a duplicate or acting outside the approval you gave it?</p>
+</section>
+<noscript>This demo runs entirely in your browser. Enable JavaScript to try the controls.</noscript>
+<div class="layout">
+<section class="controls" aria-label="Simulated report request">
+<div class="row"><span class="label heading">Your approval</span><button class="reset" id="reset" type="button">Reset</button></div>
+<h2>Weekly marketing report</h2>
+<div class="facts"><span>Queue in <b>Team outbox</b></span><span>Valid for <b>5 min</b></span><span class="key">JOB-42</span></div>
+<fieldset aria-describedby="hint"><legend>What happens before the retry?</legend>
+<div class="options">
+<label class="choice"><input type="radio" name="case" value="same" checked><span>Same request</span></label>
+<label class="choice"><input type="radio" name="case" value="scope"><span>Outbox changed</span></label>
+<label class="choice"><input type="radio" name="case" value="expired"><span>Approval expired</span></label>
+<label class="choice"><input type="radio" name="case" value="revoked"><span>Access revoked</span></label>
+</div></fieldset>
+<p class="hint" id="hint">The agent retries the same job after 12 simulated seconds. The destination and request ID stay the same.</p>
+<div class="actions">
+<button type="button" class="primary" id="run"><span id="action">Approve &amp; run</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H16M10 4L16 10L10 16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<button type="button" class="secondary" id="deny">Try without approval</button>
+</div>
+<p class="note">Synthetic data · Simulated clock · Simulation runs locally</p>
+</section>
+<section class="output" data-tone="idle" id="output" aria-label="Simulation result" tabindex="-1">
+<div class="row"><span class="label">Local outbox</span><span class="badge" id="badge">Waiting</span></div>
+<div class="console">
+<div aria-live="polite" aria-atomic="true"><h2 id="outcome">Ready for review</h2><p id="explain">Approve the report to simulate a lost reply and an automatic retry. You can also test what happens without permission.</p></div>
+<div class="ticket" id="ticket"><div class="label">Receipt</div><strong class="number" id="receipt">—</strong><span id="dest">Outbox empty</span><div class="bars" aria-hidden="true"></div></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="attempts">0</b><span>Attempts</span></div>
+<div class="stat"><b id="queued">0</b><span>Queued</span></div>
+<div class="stat"><b id="duplicates">0</b><span>Duplicates</span></div>
+</div>
+<ol id="log" aria-label="Event history"><li><time>0s</time><span>JOB-42 awaits a decision.</span></li></ol>
+</section>
+</div>
+<section class="checks">
+<div class="row"><div><h2>Test the safeguards</h2><p>Replay each scenario in a fresh outbox. Check the decision, the receipt ID and the number of writes.</p></div><button type="button" id="test" aria-controls="results" aria-expanded="false">Run all 5 checks</button></div>
+<div id="results" role="status" hidden></div>
+</section>
+<section class="about">
+<h2>What I’d build with Grok</h2>
+<p>I want to use Grok Build to generate sequences of failures, starting with a request that times out just as a person revokes access. I’d compare each result to a rule written by hand. The model could suggest new tests. Only the approval logic could allow a write.</p>
+</section>
+<section class="about"><h2>Where the demo stops</h2><p>The outbox and its receipts live in this tab. Reloading clears both. A real service would need to save the job and its receipt together, even if two workers tried at once.</p></section>
+</main>
+<footer><span>Jacob &nbsp; / &nbsp; One Receipt</span><span>In-browser prototype · No live Grok integration</span></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const base = Object.freeze({id:'JOB-42', actor:'report-agent', operation:'queue', report:'weekly-marketing', week:42, outbox:'Team outbox'});
+const variants = {
+  same:['Same request','The agent retries the same job after 12 simulated seconds. The destination and request ID stay the same.'],
+  scope:['Outbox changed','After 12 simulated seconds, the agent tries to change the destination from Team outbox to Public outbox.'],
+  expired:['Approval expired','The clock jumps ahead six minutes. The approval was valid for five.'],
+  revoked:['Access revoked','An administrator removes the agent’s access before the retry, 12 seconds after the original request.']
+};
+const decisions = {
+  same:['Receipt reused','The original job was already queued. The agent gets its first receipt back without adding a second report.','Original receipt returned. No new write.'],
+  scope:['Destination blocked','Approval covered the Team outbox only. The Public outbox stays empty and the original report stays queued.','Public outbox is outside the approved scope.'],
+  expired:['Approval expired','The five-minute window closed. The original receipt stays in the outbox, but the agent cannot retrieve it.','Retry denied after the approval expired.'],
+  revoked:['Access revoked','The agent lost access after the first write. The outbox checks access again before returning a receipt.','Access revoked. Retry denied.'],
+  missing:['Approval required','The agent cannot write to the outbox until a person approves the request.','Request denied. No approval on file.']
+};
+function makeState(approved){
+  return {approval:approved ? {request:{...base},expires:300} : null, access:true, now:0, writes:[], ledger:new Map(), attempts:0, events:[[0,approved?'You approved JOB-42 for the Team outbox.':'The agent tries to queue JOB-42 without approval.']]};
+}
+function matches(a,b){
+  return Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>a[k]===b[k]);
+}
+function dispatch(s,req){
+  s.attempts++;
+  if(!s.approval) return {code:'missing'};
+  if(!s.access) return {code:'revoked'};
+  if(s.now>=s.approval.expires) return {code:'expired'};
+  if(!matches(s.approval.request,req)) return {code:'scope'};
+  const prior=s.ledger.get(req.id);
+  if(prior) return matches(prior.request,req) ? {code:'same',receipt:prior.id} : {code:'scope'};
+  const entry={id:'R-'+String(s.writes.length+1).padStart(4,'0'),request:{...req}};
+  s.writes.push(entry);
+  s.ledger.set(req.id,entry);
+  return {code:'queued',receipt:entry.id};
+}
+function replay(s){
+  const result=dispatch(s,s.next);
+  s.last=result;
+  s.events.push([s.now,decisions[result.code]?.[2] || 'Unexpected extra write.']);
+  return s;
+}
+function scenario(mode){
+  const s=makeState(mode!=='missing');
+  s.next={...base};
+  if(mode==='missing') return replay(s);
+  s.now=1;
+  // The outbox commits the job, but the caller never receives the first reply.
+  dispatch(s,base);
+  s.events.push([s.now,'Outbox queued the report. Reply lost.']);
+  s.now+=mode==='expired'?360:12;
+  if(mode==='revoked') s.access=false;
+  if(mode==='scope') s.next.outbox='Public outbox';
+  return replay(s);
+}
+let mode='same', active=null;
+function show(s){
+  const verdict=decisions[s?.last.code];
+  const first=s?.writes[0];
+  const writeCount=s?.writes.length||0;
+  const ok=s?.last.code==='same';
+  byId('output').dataset.tone=!s?'idle':ok?'good':'held';
+  byId('badge').textContent=!s?'Waiting':ok?'Matched':'Blocked';
+  byId('outcome').textContent=verdict?.[0]||'Ready for review';
+  byId('explain').textContent=verdict?.[1]||'Approve the report to simulate a lost reply and an automatic retry. You can also test what happens without permission.';
+  byId('receipt').textContent=first?.id||'—';
+  byId('dest').textContent=first?.request.outbox||'Outbox empty';
+  byId('attempts').textContent=s?.attempts||0;
+  byId('queued').textContent=writeCount;
+  byId('duplicates').textContent=writeCount-new Set((s?.writes||[]).map(w=>w.request.id)).size;
+  byId('action').textContent=s?.approval?'Retry again':'Approve & run';
+  byId('deny').textContent=s?'Start over':'Try without approval';
+  const log=byId('log');
+  log.replaceChildren();
+  const events=s?.events||[[0,'JOB-42 awaits a decision.']];
+  for(const [at,line] of [...events.slice(0,2),...events.slice(2).slice(-2)]){
+    const item=document.createElement('li'), time=document.createElement('time'), text=document.createElement('span');
+    time.textContent=at+'s';text.textContent=line;item.append(time,text);log.append(item);
+  }
+  const ticket=byId('ticket');ticket.classList.remove('stamped');
+  if(first){void ticket.offsetWidth;ticket.classList.add('stamped');}
+}
+function startOver(){
+  active=null;
+  mode=document.querySelector('input[name="case"]:checked').value;
+  byId('hint').textContent=variants[mode][1];
+  show(null);
+}
+function reveal(){
+  show(active);
+  if(window.matchMedia('(max-width:800px)').matches)byId('output').scrollIntoView({block:'nearest'});
+}
+document.querySelectorAll('input[name="case"]').forEach(r=>r.addEventListener('change',startOver));
+byId('reset').onclick=()=>{
+  document.querySelector('input[value="same"]').checked=true;
+  byId('results').hidden=true;
+  byId('test').setAttribute('aria-expanded','false');
+  byId('test').textContent='Run all 5 checks';
+  startOver();
+};
+byId('run').onclick=()=>{
+  if(active?.approval){active.now++;replay(active);}
+  else active=scenario(mode);
+  reveal();
+};
+byId('deny').onclick=()=>{
+  if(active){startOver();return;}
+  active=scenario('missing');reveal();
+};
+byId('test').onclick=()=>{
+  const result=byId('results');
+  result.replaceChildren();result.hidden=false;
+  let passed=0;
+  for(const key of ['same','scope','expired','revoked','missing']){
+    const subject=scenario(key);
+    const expected=key==='missing'?0:1;
+    const valid=subject.last.code===key && subject.writes.length===expected &&
+      subject.ledger.size===expected && subject.attempts===expected+1 &&
+      (!expected || matches(base,subject.writes[0].request)) &&
+      (key==='same'?subject.last.receipt===subject.writes[0].id:subject.last.receipt===undefined);
+    if(valid)passed++;
+    const row=document.createElement('div');
+    [valid?'✓ PASS':'× FAIL',variants[key]?.[0]||'No approval',(subject.last.receipt?'Reused '+subject.last.receipt:'Blocked')+' · '+subject.writes.length+' queued'].forEach((txt,i)=>{
+      const span=document.createElement('span');span.textContent=txt;if(!i)span.className=valid?'tick':'tick fail';row.append(span);
+    });
+    result.append(row);
+  }
+  byId('test').textContent=passed+'/5 passed · Run again';
+  byId('test').setAttribute('aria-expanded','true');
+};
+</script>
+</body>
+</html>
